@@ -1,0 +1,36 @@
+// Modbus Fast Poll - Windows resources
+// ASCII-only on purpose: rc.exe reads .rc in the system ANSI codepage (GBK on
+// Chinese Windows), so non-ASCII text here would be mangled.
+//
+// Version numbers should match src/main.cpp when bumped.
+
+IDI_ICON1 ICON DISCARDABLE "modbus_fast_poll.ico"
+
+1 VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x00040004L
+ FILETYPE 0x00000001L
+ FILESUBTYPE 0x00000000L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName",      "Modbus Fast Poll"
+            VALUE "FileDescription",  "Modbus Fast Poll Host"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "modbus_fast_poll"
+            VALUE "LegalCopyright",   "Copyright (C) 2026"
+            VALUE "OriginalFilename", "modbus_fast_poll.exe"
+            VALUE "ProductName",      "Modbus Fast Poll"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

@@ -1,0 +1,37 @@
+# 构建产物（本项目默认源码外构建到 ../work/，此处为安全兜底）
+build/
+out/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+build.ninja
+.ninja_deps
+.ninja_log
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.obj
+*.lib
+*.zip
+
+# IDE / 编辑器
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Qt 生成文件
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+
+# 临时/系统文件
+*.log
+*.tmp
+~$*
+Thumbs.db
+Desktop.ini
