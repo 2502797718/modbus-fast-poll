@@ -23,6 +23,7 @@ Write-Host ''
 Write-Host '=== 1. Check required files ==='
 $required = @(
     'modbus_fast_poll.exe',
+    'modbus_cli.exe',
     'Qt6Core.dll', 'Qt6Gui.dll', 'Qt6Widgets.dll', 'Qt6SerialPort.dll',
     'platforms\qwindows.dll'
 )
@@ -67,6 +68,29 @@ Write-Host '  OK: running (GUI created) => self-contained'
 $proc.CloseMainWindow() | Out-Null
 Start-Sleep -Seconds 2
 if (-not $proc.HasExited) { $proc.Kill() }
+
+Write-Host ''
+Write-Host '=== 2b. CLI self-check (clean PATH) ==='
+$cli = Join-Path $ReleaseDir 'modbus_cli.exe'
+$cliPsi = New-Object System.Diagnostics.ProcessStartInfo
+$cliPsi.FileName = $cli
+$cliPsi.Arguments = 'crc --hex "01 05 00 00 FF 00"'
+$cliPsi.WorkingDirectory = $ReleaseDir
+$cliPsi.UseShellExecute = $false
+$cliPsi.RedirectStandardOutput = $true
+$cliPsi.RedirectStandardError = $true
+$cliPsi.EnvironmentVariables['PATH'] = 'C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem'
+$cliProc = [System.Diagnostics.Process]::Start($cliPsi)
+$cliOut = $cliProc.StandardOutput.ReadToEnd()
+$cliErr = $cliProc.StandardError.ReadToEnd()
+if (-not $cliProc.WaitForExit(10000)) { $cliProc.Kill(); Write-Host '  FAIL: CLI timeout'; exit 1 }
+if ($cliProc.ExitCode -ne 0 -or ($cliOut -notmatch '8C 3A')) {
+    Write-Host ("  FAIL: CLI exit=" + $cliProc.ExitCode)
+    if ($cliOut) { Write-Host $cliOut }
+    if ($cliErr) { Write-Host $cliErr }
+    exit 1
+}
+Write-Host '  OK: modbus_cli.exe crc => 8C 3A'
 
 Write-Host ''
 Write-Host '=== 3. Summary ==='

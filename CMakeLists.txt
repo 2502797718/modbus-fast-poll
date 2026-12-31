@@ -59,6 +59,10 @@ set(UI_SOURCES
 add_executable(modbus_fast_poll WIN32 src/main.cpp ${UI_SOURCES} ${APP_RESOURCES})
 target_link_libraries(modbus_fast_poll PRIVATE modbus_core Qt6::Widgets Qt6::SerialPort)
 
+# ---- 命令行接口（控制台程序，供脚本 / AI 调用）----
+add_executable(modbus_cli src/cli/CliMain.cpp)
+target_link_libraries(modbus_cli PRIVATE modbus_core Qt6::Core Qt6::SerialPort)
+
 # ---- 测试 ----
 if(MODBUS_BUILD_TESTS)
     enable_testing()
@@ -69,6 +73,13 @@ if(MODBUS_BUILD_TESTS)
         add_test(NAME ${test_name} COMMAND ${test_name})
         set_tests_properties(${test_name} PROPERTIES TIMEOUT 60)
     endforeach()
+
+    add_executable(test_cli tests/test_cli.cpp)
+    target_link_libraries(test_cli PRIVATE modbus_core Qt6::Test)
+    add_dependencies(test_cli modbus_cli)
+    add_test(NAME test_cli COMMAND test_cli)
+    set_tests_properties(test_cli PROPERTIES TIMEOUT 60
+        ENVIRONMENT "MODBUS_CLI_EXE=${CMAKE_CURRENT_BINARY_DIR}/modbus_cli.exe")
 
     add_executable(test_gui tests/test_gui.cpp ${UI_SOURCES})
     target_link_libraries(test_gui PRIVATE modbus_core Qt6::Widgets Qt6::SerialPort Qt6::Test)

@@ -89,9 +89,11 @@ if (-not (Test-Path (Join-Path $buildDir 'Qt6Core.dll'))) {
     Write-Host '=== 1b. Qt 依赖已存在，跳过 windeployqt ===' -ForegroundColor DarkGray
 }
 
-Write-Host '=== 2. 复制主程序 ===' -ForegroundColor Cyan
+Write-Host '=== 2. 复制主程序与 CLI ===' -ForegroundColor Cyan
 Copy-Item (Join-Path $buildDir 'modbus_fast_poll.exe') -Destination $releaseDir
 Write-Host '  modbus_fast_poll.exe'
+Copy-Item (Join-Path $buildDir 'modbus_cli.exe') -Destination $releaseDir
+Write-Host '  modbus_cli.exe'
 
 Write-Host '=== 3. 复制 Qt DLL ===' -ForegroundColor Cyan
 # 只拷主程序真正链接的模块：
